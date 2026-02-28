@@ -1,5 +1,5 @@
-using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TuringTest
 {
@@ -110,6 +110,24 @@ namespace TuringTest
             Debug.Log("Briefing state started.");        
             isInputActive = false;
             ChangeState(GameState.LevelEnter, currentLevel);
+        }
+
+        public void RestartGame()
+        {
+            Scene currentScene = SceneManager.GetActiveScene();
+
+            SceneManager.LoadScene(currentScene.name);
+        }
+
+        public void LoadScene(string sceneName)
+        {
+            SceneManager.LoadScene(sceneName);
+        }
+
+        public void QuitGame()
+        {
+            Application.Quit();
+            Debug.Log("Game Quit");
         }
     }
 }
