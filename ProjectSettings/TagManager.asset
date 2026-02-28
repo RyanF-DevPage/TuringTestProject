@@ -12,6 +12,7 @@ TagManager:
   - Button
   - PickCube
   - Builder
+  - Enemy
   layers:
   - Default
   - TransparentFX
