@@ -20,14 +20,14 @@ namespace TuringTest
 
         public void LevelExit()
         {
-            onLevelExit?.Invoke();
-
             if (isFinalLevel)
             {
+                onGameEnd?.Invoke();
                 GameManager.GetInstance().ChangeState(GameState.GameEnd, this);
             }
             else
             {
+                onLevelExit?.Invoke();
                 GameManager.GetInstance().ChangeState(GameState.LevelExit, this);
             }
         }

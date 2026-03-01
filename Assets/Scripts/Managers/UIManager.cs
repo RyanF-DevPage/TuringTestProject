@@ -11,6 +11,26 @@ namespace TuringTest
         [Header("UI Elements")]
         public TMP_Text txtHealth;
         public GameObject gameOverPanel;
+        public TMP_Text weapon;
+
+        #region Singleton
+
+        public static UIManager instance;
+        private void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
+        }
+        public static UIManager GetInstance()
+        {
+            return instance;
+        }
+        #endregion
 
         private void Start()
         {
@@ -31,6 +51,11 @@ namespace TuringTest
         private void OnDeath()
         {
             gameOverPanel.SetActive(true);
+        }
+
+        public void ShowWeaponType(string type)
+        {
+            weapon.text = "Current weapon: " + type;
         }
     }
 }

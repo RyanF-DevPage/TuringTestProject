@@ -29,7 +29,7 @@ namespace TuringTest
 
         public void SetObjective(string objective)
         {
-            objectiveText.text = "Current Objective: " + objective;
+            objectiveText.text = "Current Task: " + objective;
         }
     }
 }

@@ -24,6 +24,7 @@ namespace TuringTest
 
         private void Awake()
         {
+            
             input = PlayerInput.GetInstance();
         }
 
@@ -45,20 +46,24 @@ namespace TuringTest
 
             if (isSwitched)
             {
+                UIManager.GetInstance().ShowWeaponType("Bullet");
                 gunRenderer.material.color = bulletGunColor;
                 if (input.isShooting)
                 {
                     currentShootStrategy = new BulletShootStrategy(this);
                     currentShootStrategy.Shoot();
+
                 }
             }
             else
             {
+                UIManager.GetInstance().ShowWeaponType("Rocket");
                 gunRenderer.material.color = rocketGunColor;
                 if (input.isShooting)
                 {
                     currentShootStrategy = new RocketShootStrategy(this);
                     currentShootStrategy.Shoot();
+
                 }
             }
         }

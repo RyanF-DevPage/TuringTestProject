@@ -6,7 +6,7 @@ public class HealthBar : MonoBehaviour
     private Image healthBar;
     private Transform mainCamera;
 
-    void Start()
+    void OnEnable()
     {
         healthBar = GetComponent<Image>();
         mainCamera = Camera.main.transform;

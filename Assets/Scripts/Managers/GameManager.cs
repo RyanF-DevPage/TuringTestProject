@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace TuringTest
@@ -11,6 +12,8 @@ namespace TuringTest
         private LevelManager currentLevel;
         private int currentLevelIndex = 0;
         private bool isInputActive = false;
+
+        [SerializeField] private Health playerHealth;
 
         #region Singleton
         public static GameManager instance;
@@ -39,12 +42,26 @@ namespace TuringTest
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
+            playerHealth.OnDeath += OnDeath;
             if (levels.Length > 0)
             {
                 ChangeState(GameState.BriefingCutscene, levels[currentLevelIndex]);
             }
         }
 
+        public void OnDeath()
+        {
+            PlayerInput.GetInstance().actions.Disable();
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+
+        public void OnGameEnd()
+        {
+            PlayerInput.GetInstance().actions.Disable();
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
         public void ChangeState(GameState state, LevelManager level)
         {
             currentLevel = level;
@@ -75,8 +92,8 @@ namespace TuringTest
 
         private void GameEnd()
         {
+            isInputActive = false;
             Debug.Log("GameEnding");
-
         }
 
         private void GameOver()
@@ -117,6 +134,10 @@ namespace TuringTest
             Scene currentScene = SceneManager.GetActiveScene();
 
             SceneManager.LoadScene(currentScene.name);
+            PlayerInput.GetInstance().actions.Enable();
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Time.timeScale = 1f;
         }
 
         public void LoadScene(string sceneName)
@@ -128,6 +149,11 @@ namespace TuringTest
         {
             Application.Quit();
             Debug.Log("Game Quit");
+        }
+
+        public void FreezeGame()
+        {
+            Time.timeScale = 0f;
         }
     }
 }

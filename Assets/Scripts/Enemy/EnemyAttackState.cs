@@ -15,12 +15,12 @@ namespace TuringTest
 
         public override void OnStateEnter()
         {
-            
+
         }
 
         public override void OnStateExit()
         {
-            
+
         }
 
         public override void OnStateUpdate()
@@ -46,7 +46,7 @@ namespace TuringTest
         {
             if (playerHealth != null)
             {
-                playerHealth.ChangeHealth(damagePerSecond * Time.deltaTime);
+                playerHealth.ChangeHealth(damagePerSecond * Time.deltaTime * 5f);
             }
         }
     }
